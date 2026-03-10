@@ -1,11 +1,18 @@
 import readlinesync = require ("readline-sync");
 import { colors } from "./src/util/Colors";
+import { Conta } from "./src/model/Conta";
 
 
 
 export function main (){
     
     let opcao: number;
+    const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+    conta.visualizar();
+    conta.sacar(10500);
+    conta.visualizar();
+    conta.depositar(5000);
+    conta.visualizar();
     
     while (true){
 
@@ -38,6 +45,7 @@ export function main (){
         sobre();
         console.log(colors.reset,"");
         process.exit(0);
+        break;
     }
 
     switch (opcao){
@@ -81,6 +89,8 @@ export function main (){
             
             keyPress();
             break; 
+        case 9: 
+            
         default:
             console.log(colors.fg.whitestrong,"\nOpcao Invalida!\n",colors.reset)  
             
