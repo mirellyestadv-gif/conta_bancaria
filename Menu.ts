@@ -3,19 +3,20 @@ import { colors } from "./src/util/Colors";
 import { Conta } from "./src/model/Conta";
 import { ContaCorrente } from "./src/model/ContaCorrente";
 import { ContaPoupanca } from "./src/model/ContaPoupanca";
+import { ContaController } from "./src/controller/ContaController";
 
 
 
 export function main (){
     
-    let opcao: number;
+    //instanciar a Classe contaController
+    let conta: ContaController = new ContaController();
     
- const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-    conta.visualizar();
-    conta.sacar(10500);
-    conta.visualizar();
-    conta.depositar(5000);
-    conta.visualizar();
+    
+    let opcao, numero, agencia, tipo, saldo, limite, aniversario: number;
+    let titular: string;
+    const tiposContas = [`Conta Corrente`, `Conta Poupanca`];
+   
 
    // Objeto da Classe ContaCorrente (Teste)
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
@@ -71,11 +72,40 @@ export function main (){
         case 1:
             console.log(colors.fg.whitestrong,"\n\nCriar Conta\n\n",colors.reset);
 
+            console.log("Digite o Numero da agencia: ");
+            agencia = readlinesync.questionInt("");
+
+            console.log("Digite o Nome do Titular da conta");
+            titular = readlinesync.question("");
+
+            console.log("Digite o tipo da Conta: ");
+            tipo = readlinesync.keyInSelect(tiposContas, " "  ,{cancel: false}) + 1;
+
+            console.log("\nDigite o Saldo da Conta (R$): " );
+            saldo = readlinesync.questionFloat("");
+
+                switch(tipo){
+                    case 1:
+                        console.log("Digite o Limite da Conta (R$): ");
+                        limite = readlinesync.questionFloat("");
+                        conta.cadastrar(
+                            new ContaCorrente(conta.gerarNumero(), agencia, tipo, titular, saldo, limite))
+                    break;
+                    
+                    case 2:
+                        console.log("Digite o Dia do aniversario da Conta Poupanca: ");
+                        aniversario = readlinesync.questionInt("");
+                        conta.cadastrar(new ContaPoupanca(conta.gerarNumero(), agencia, tipo, titular, saldo, aniversario))
+                        break;
+                }
+
             keyPress();
             break;
         case 2:
             console.log(colors.fg.whitestrong,"\n\nListar todas as Contas\n\n", colors.reset);
             
+            conta.listarTodas();
+
             keyPress();
             break;
         case 3:
