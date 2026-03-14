@@ -12,7 +12,7 @@ deletar(numero: number): void;
 // metodos bancarios
 sacar(numero: number, valor: number): void;
 depositar(numero: number, valor: number): void;
-transferir(numero: number, valor: number): void;
+transferir(numeroOrigem: number, numeroDestino: number, valor: number): void;
 
 
 }
